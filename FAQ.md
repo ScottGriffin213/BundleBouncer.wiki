@@ -132,3 +132,15 @@ Sure, as long as you provide credit and aren't using it for malicious purposes.
 ## Your project died.  How do I get access to the secrets?
 
 Email me. Beware, lots of the build process involves self-made tools and hacks.
+
+# Glossary
+
+<dl>
+<dt>Skiddie</dt>
+<dt>Skiddies</dt>
+<dd>Low-skill malicious actor, frequently using someone else's tools rather than making their own. Many are young teens or children. From *script kiddie*.</dd>
+<dt>Client</dt>
+<dd>A large injected plugin for VRChat that usually contains a large set of features.  Term generally used in reference to malicious clients.</dd>
+<dt>Client monkey</dt>
+<dd>Slang for a VRChat user obviously and blatantly using malicious features.  Generally low-skilled and confrontational.</dd>
+</dl>
