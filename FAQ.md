@@ -10,7 +10,7 @@ BundleBouncer acts like a bouncer at a bar for downloaded assetbundles.
 
 ## What does BundleBouncer do?
 
-BundleBouncer hooks into all known methods that process avatars and AssetBundles and blocks any that are known to be assetbundle crashers. Avatars are blocked before they are loaded by Unity.
+BundleBouncer is a plugin for MelonLoader that intercepts VRChat avatar assetbundles before they download, so that it can scan them for issues.  If the assetbundle passes the tests, it is permitted to load.
 
 ## Doesn't this other plugin/client do this already?
 
@@ -18,11 +18,13 @@ BundleBouncer is available to the public free-of-charge, is not hidden behind an
 
 ## Why is BundleBouncer not available on VRCMG/VRCMelonAssistant?
 
-The VRCMG Discord, which provides the dataset for VRCMelonAssistant, the auto-updater and update checker plugins, and other package management systems, requires a manual review for every uploaded change. Because BB is still in active development, it's not wise for us to put it up for review yet.  
-
-Importantly, we are still having issues with the automatic update system for our avatar ID and assetbundle hash blacklists (AKA shitlist), so until that is corrected, it's not a good idea for us to be throwing updates at VRCMG every few hours.
+The VRCMG Discord, which provides the dataset for VRCMelonAssistant, the auto-updater and update checker plugins, and other package management systems, requires a manual review for every uploaded change. Because BB is still in very active development, it's not wise for us to put it up for review yet. We will be making a VRCMG listing soon.
 
 # Technical
+
+## What is an AssetBundle?
+
+Unity is a 3D game development platform, so developers need a way to store all their *assets* (meshes, textures, rigs, animations, etc) in an efficient manner.  An AssetBundle is Unity's standardized answer to this puzzle, by providing a simple API by which developers can load assets from a single file.
 
 ## What is Dependencies/BundleBouncer.Shitlist.dll?
 
@@ -39,6 +41,10 @@ We wish to make it difficult for skiddies to try and scrape avatar IDs from our 
 ## Why are so many methods hooked?
 
 Due to VRChat's closed-source nature, their use of IL2CPP, and their unwillingness to work with security researchers, we have to guess at how they are loading avatar assetbundles.  We therefore make use of a shotgun approach and hook as many possible ingress routes for assetbundles.
+
+## Why are you patching UnityPlayer.dll?
+
+BundleBouncer needs to intercept AssetBundles just after they are downloaded, but before they are parsed by Unity. Because of how Unity works, we have had to actually implement our own modified download stream so that bytes are saved to disk **before** they are sent to the Unity AssetBundle loading infrastructure, otherwise we would only be getting small snippets with zero context.
 
 # Security
 
@@ -89,6 +95,8 @@ You should then send the ID to us via the email provided in the README.
 Our list is regularly checked by an automated script that attempts to load samples into a small Unity program.  If it crashes during the process, the sample is listed as an ABC.
 
 If you think we're wrong, please send an email to Scott (scgriffin213@outlook.com).
+
+In the meantime, you can add the Avatar ID to `UserData\BundleBouncer\My-Allowed-Avatars.txt` and/or the assetbundle SHA256 hash to `UserData\BundleBouncer\My-Allowed-Asset-Hashes.txt`.
 
 # Troubleshooting
 
